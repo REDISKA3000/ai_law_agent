@@ -11,9 +11,8 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StrictBool
 
-from agent import ask, confirm, new_state
+from agent import TOOLS, Result, ask, confirm, new_state
 from provider import ROOT, CFG
-from tools_agent import TOOLS, Result
 
 app = FastAPI(title="Проверка договора")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
