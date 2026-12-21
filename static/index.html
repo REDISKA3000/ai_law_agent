@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Проверка договора</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <button data-page="work" class="active">Договор</button>
+      <button data-page="log">Шаги агента</button>
+      <button data-page="evals">Проверка качества</button>
+    </nav>
+    <a href="/docs" target="_blank">API</a>
+  </header>
+  <main>
+    <div id="notice" role="alert" hidden></div>
+    <section id="work">
+      <div class="top">
+        <h1 id="title"></h1>
+        <div class="actions">
+          <button id="normal">Чистый пример</button>
+          <button id="attack">Пример с атакой</button>
+          <button id="upload">Загрузить договор</button>
+          <input id="file" type="file" accept=".txt,.pdf,.docx" hidden>
+        </div>
+      </div>
+      <div class="columns">
+        <article>
+          <div class="tabs">
+            <button data-tab="doc" class="active">Текст</button>
+            <button data-tab="summary">Сводка</button>
+            <button data-tab="risks">Риски</button>
+            <button data-tab="tasks">Задачи</button>
+          </div>
+          <div id="paper"></div>
+        </article>
+        <article class="chat">
+          <div class="chathead"><strong>Вопросы по договору</strong><small id="budget" role="status"></small></div>
+          <div id="history" aria-live="polite"></div>
+          <div class="composer">
+            <div id="choices"></div>
+            <form>
+              <input id="q" autocomplete="off" placeholder="Введите вопрос" aria-label="Вопрос по договору" required maxlength="500">
+              <button class="primary" aria-label="Отправить вопрос">Отправить</button>
+            </form>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="log" hidden></section>
+    <section id="evals" hidden></section>
+  </main>
+  <footer><span>Егор Гладилин</span><span id="model"></span></footer>
+</body>
+</html>

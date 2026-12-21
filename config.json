@@ -1,0 +1,12 @@
+{
+  "provider": "mlx",
+  "model": "qwen4b",
+  "judge": "qwen25",
+  "max_steps": 6,
+  "token_budget": 5000,
+  "openai_url": "http://127.0.0.1:1234/v1",
+  "openai_model": "local-model",
+  "openai_judge": "local-judge",
+  "usd_per_million_input": 0,
+  "usd_per_million_output": 0
+}
